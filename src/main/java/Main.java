@@ -6,11 +6,12 @@ import lombok.Setter;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
 
 public class Main extends GraphicsProgram {
-    public int width=1040;
+    public int width=1200;
     public int height=800;
-    public int rows=20;
+    public int rows=25;
     public int cols=rows;
 
     public GRect[][] grid=new GRect[rows][cols];
@@ -29,8 +30,6 @@ public class Main extends GraphicsProgram {
     @Getter
     private double buttonsX, buttonsY, buttonsW, buttonsH;
     @Getter @Setter
-    private String currentState = "draw";
-    @Getter @Setter
     private boolean verticalSymmetry=false;
     @Getter @Setter
     private boolean horizontalSymmetry = false;
@@ -43,9 +42,9 @@ public class Main extends GraphicsProgram {
         background.setSize(width,height);
         add(background);
         drawGrid();
-
-        double panelWidth = width*0.3;
-        paletteX=offset+(cols*cellSize)+width*0.07;
+        ImportFile.autoImport(this, "вишивкаДарія.png");
+        double panelWidth =Math.min(width*0.375, height*0.575);
+        paletteX=width-panelWidth-offset;
         paletteY=offset;
         paletteW=panelWidth;
         GImage colors=new GImage("colors.png",paletteX, paletteY);
@@ -54,9 +53,10 @@ public class Main extends GraphicsProgram {
         add(colors);
 
         double gap=panelWidth*0.04;
-        symW=panelWidth*0.7;
-        symX=paletteX-width*0.07;
-        symY=paletteY+paletteH+30;
+        double widthOneBotton=(panelWidth-gap)*0.5;
+        symW=widthOneBotton;
+        symX=paletteX;
+        symY=paletteY+paletteH+height*0.04;
         GImage symbuttons=new GImage("sym.png",symX, symY);
         symH=(symbuttons.getHeight()/symbuttons.getWidth())*symW;
         symbuttons.setSize(symW, symH);

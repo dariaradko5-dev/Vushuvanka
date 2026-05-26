@@ -51,6 +51,13 @@ public class ButtonListener extends MouseAdapter {
              main.repaint();
              return;
          }
-
+    if(CheckClick.checkClick(x,y,buttonX, buttonY, buttonW, buttonH, 0.55, 0.1, 0.4, 0.35)) {
+    ImportFile.importFile(main);
+    return;
+    }
+    if(CheckClick.checkClick(x,y,buttonX, buttonY, buttonW, buttonH, 0.05, 0.1, 0.4, 0.35)) {
+        SaveFile.save(main);
+        return;
+    }
     }
 }
